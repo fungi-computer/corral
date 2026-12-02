@@ -1,5 +1,11 @@
 # @fungi.computer/corral
 
+## 0.1.96
+
+### Patch Changes
+
+- @fungi.computer/shiitake@0.24.14
+
 ## 0.1.95
 
 ### Patch Changes
