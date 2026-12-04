@@ -7,7 +7,7 @@
     "package/dist/index.d.ts",
     "package/docs/api/README.md"
   ],
-  "localDependencies": ["../shiitake"],
+  "localDependencies": ["../shiitake", "../session-wire"],
   "consumerDevDependencies": {
     "@modelcontextprotocol/sdk": "1.30.0"
   },

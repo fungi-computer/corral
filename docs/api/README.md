@@ -35,15 +35,7 @@ Activity supplied by the client; blocked means a human response is pending.
 ### default
 
 ```ts
-const default: Readonly<{
-  protocol: "shiitake.client/v1";
-  id: string & Brand<"ExtensionId">;
-  promptPresentation?: "footer";
-  attach?: (context) => Effect<void, Error, Scope>;
-  contribute?: (slot) => object;
-  describeMessage?: (origin, slot) => ClientDescribedLineV1 | undefined;
-  describeToolCall?: (toolCallId, slot) => ClientDescribedLineV1 | undefined;
-}>;
+const default: ClientEntryV1;
 ```
 
 Ordinary Fungi client extension; disabled outside a Herdr pane.

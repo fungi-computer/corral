@@ -1,4 +1,7 @@
-import { defineClientEntry } from "@fungi.computer/shiitake/client-entry";
+import {
+  defineClientEntry,
+  type ClientEntryV1,
+} from "@fungi.computer/shiitake/client-entry";
 import process from "node:process";
 import { once } from "node:events";
 import { createConnection } from "node:net";
@@ -6,7 +9,8 @@ import { createInterface } from "node:readline";
 import {
   ExtensionId,
   type ClientActivityV0,
-} from "@fungi.computer/shiitake/extensions";
+} from "@fungi.computer/session-wire/extension-contract";
+
 import * as Stream from "effect/Stream";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -144,7 +148,7 @@ export function attachCorral(
 }
 
 /** Ordinary Fungi client extension; disabled outside a Herdr pane. */
-const extension = defineClientEntry(
+const extension: ClientEntryV1 = defineClientEntry(
   {
     id: ExtensionId.make("corral"),
     commands: {},
