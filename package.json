@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/corral",
-  "version": "0.2.40",
+  "version": "0.2.41",
   "description": "Optional Herdr activity reporting for Shiitake clients",
   "type": "module",
   "sideEffects": false,
@@ -24,8 +24,8 @@
   },
   "dependencies": {
     "effect": "4.0.2",
-    "@fungi.computer/shiitake": "0.25.40",
-    "@fungi.computer/session-wire": "0.0.36"
+    "@fungi.computer/shiitake": "0.25.41",
+    "@fungi.computer/session-wire": "0.0.37"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
