@@ -5,6 +5,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import process from "node:process";
+import { setTimeout } from "node:timers";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Scope from "effect/Scope";
@@ -58,18 +59,35 @@ await once(server, "listening");
 const scope = await Effect.runPromise(Scope.make());
 try {
   await Effect.runPromise(
-    attachCorral(Stream.fromIterable(["idle", "working"]), {
-      environment: {
-        HERDR_ENV: "1",
-        HERDR_SOCKET_PATH: socketPath,
-        HERDR_PANE_ID: "stranger-pane",
+    attachCorral(
+      Stream.fromIterable([{ state: "idle" }, { state: "working" }]),
+      {
+        environment: {
+          HERDR_ENV: "1",
+          HERDR_SOCKET_PATH: socketPath,
+          HERDR_PANE_ID: "stranger-pane",
+        },
+        onError: (error) => {
+          throw error;
+        },
       },
-      onError: (error) => {
-        throw error;
-      },
-    }).pipe(Scope.provide(scope)),
+    ).pipe(Scope.provide(scope)),
   );
-  await workingReported.promise;
+  // A report that never arrives is a failure with its reason, never a stuck run.
+  await Promise.race([
+    workingReported.promise,
+    new Promise((_, reject) =>
+      setTimeout(
+        () =>
+          reject(
+            new Error(
+              `Corral never reported "working" to Herdr; saw ${String(calls.length)} request(s)`,
+            ),
+          ),
+        10_000,
+      ).unref(),
+    ),
+  ]);
   await Effect.runPromise(Scope.close(scope, Exit.void));
   if (
     calls.map((request) => request.params.state ?? request.method).join(",") !==

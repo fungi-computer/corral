@@ -1,5 +1,20 @@
 # @fungi.computer/corral
 
+## 0.2.53
+
+### Patch Changes
+
+- Changes since 0.2.52:
+
+  - fix(corral): import the timer the stranger proof uses so lint knows it
+  - fix(corral): stop a hung consumer in the stranger proof and send Corral
+    valid activity
+
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/session-wire@0.0.49
+  - @fungi.computer/shiitake@0.25.53
+
 ## 0.2.52
 
 ### Patch Changes
