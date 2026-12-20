@@ -1,5 +1,18 @@
 # @fungi.computer/corral
 
+## 0.2.73
+
+### Patch Changes
+
+- Changes since 0.2.72:
+
+  - fix(tooling): pack each package once for every stranger proof
+
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/session-wire@0.0.69
+  - @fungi.computer/shiitake@0.27.0
+
 ## 0.2.72
 
 ### Patch Changes
