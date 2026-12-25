@@ -1,5 +1,18 @@
 # @fungi.computer/corral
 
+## 0.2.92
+
+### Patch Changes
+
+- Changes since 0.2.91:
+
+  - fix(corral): fix the Shiitake link in the README
+
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/session-wire@0.1.1
+  - @fungi.computer/shiitake@0.31.1
+
 ## 0.2.91
 
 ### Patch Changes

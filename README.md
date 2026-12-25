@@ -77,9 +77,10 @@ npm install @fungi.computer/corral
 ```
 
 The package ships ESM only and depends on `effect` and
-[Shiitake](../shiitake/README.md) at runtime. Its only entrypoint,
-`@fungi.computer/corral`, exports the Shiitake client extension as its default
-export and `attachCorral` for hosts that supply their own activity stream.
+[Shiitake](https://github.com/fungi-computer/shiitake) at runtime. Its only
+entrypoint, `@fungi.computer/corral`, exports the Shiitake client extension as
+its default export and `attachCorral` for hosts that supply their own activity
+stream.
 
 The default extension reads `HERDR_ENV`, `HERDR_SOCKET_PATH`, and
 `HERDR_PANE_ID` from its process environment. It attaches only when `HERDR_ENV`
