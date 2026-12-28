@@ -1,5 +1,12 @@
 # @fungi.computer/corral
 
+## 0.2.104
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/shiitake@0.33.6
+
 ## 0.2.103
 
 ### Patch Changes
