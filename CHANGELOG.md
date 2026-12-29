@@ -1,5 +1,12 @@
 # @fungi.computer/corral
 
+## 0.2.108
+
+### Patch Changes
+
+- @fungi.computer/session-wire@0.2.7
+  - @fungi.computer/shiitake@0.33.10
+
 ## 0.2.107
 
 ### Patch Changes
