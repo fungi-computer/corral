@@ -1,5 +1,14 @@
 # @fungi.computer/corral
 
+## 0.2.136
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/session-wire@0.3.19
+  - @fungi.computer/shiitake@0.36.18
+
 ## 0.2.135
 
 ### Patch Changes
